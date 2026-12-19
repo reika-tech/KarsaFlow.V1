@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "KarsaFlow — Workspace Bergerak",
+  "short_name": "KarsaFlow",
+  "description": "Workspace produktivitas terpadu untuk planning lomba, keuangan pribadi & perusahaan, spreadsheet interaktif KarsaSheet, perancangan ide, dan jadwal terhubung kalender.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#005454",
+  "background_color": "#F7FAF9",
+  "categories": ["productivity", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

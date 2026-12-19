@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="kfMaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D6E6E" />
+      <stop offset="100%" stop-color="#005454" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#kfMaskGrad)" />
+  <g transform="translate(88 88) scale(0.65625)">
+    <path d="M168 128h56v112l104-112h70L280 250l126 134h-74L224 268v116h-56V128z" fill="#FFFFFF" />
+    <circle cx="384" cy="128" r="18" fill="#9DEDEC" />
+  </g>
+</svg>

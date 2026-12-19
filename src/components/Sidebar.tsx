@@ -7,6 +7,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { PAGE_META, PageId } from '../types/karsaflow';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SidebarProps {
   activePage: PageId;
@@ -68,14 +69,17 @@ export function Sidebar({ activePage, onNavigate, onOpenSettings }: SidebarProps
         </nav>
       </div>
 
-      <button
-        type="button"
-        onClick={onOpenSettings}
-        className="flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-[13px] font-bold hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-      >
-        <Calendar className="w-4 h-4 text-warning shrink-0" strokeWidth={2.2} />
-        <span>Atur Google Calendar</span>
-      </button>
+      <div className="flex flex-col gap-2">
+        <PWAInstallButton variant="sidebar" />
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          className="flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-[13px] font-bold hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <Calendar className="w-4 h-4 text-warning shrink-0" strokeWidth={2.2} />
+          <span>Atur Google Calendar</span>
+        </button>
+      </div>
     </aside>
   );
 }

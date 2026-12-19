@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AmbientBackground } from './components/AmbientBackground';
 import { Header } from './components/Header';
 import { MobileNav } from './components/MobileNav';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import {
   EventModal,
   FinanceModal,
@@ -469,6 +470,9 @@ export default function App() {
           onNotify={showToast}
         />
       )}
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineIndicator />
 
       {/* Toast Feedback */}
       <div

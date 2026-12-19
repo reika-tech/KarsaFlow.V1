@@ -1,5 +1,6 @@
 import { Bell, Settings } from 'lucide-react';
 import { PAGE_META, PageId } from '../types/karsaflow';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   activePage: PageId;
@@ -45,6 +46,9 @@ export function Header({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        <div className="lg:hidden">
+          <PWAInstallButton variant="header" />
+        </div>
         <button
           type="button"
           onClick={onOpenNotifications}

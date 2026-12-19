@@ -12,6 +12,7 @@ import {
   TaskPriority,
 } from '../types/karsaflow';
 import { downloadIcsFile, getTodayIso } from '../utils/format';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type ModalKind =
   | null
@@ -616,6 +617,8 @@ export function SettingsModal({
             className="w-5 h-5 accent-light-primary"
           />
         </label>
+
+        <PWAInstallButton variant="settings" onInstalled={() => onNotify('KarsaFlow berhasil dipasang')} />
 
         <button
           type="button"
