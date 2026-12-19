@@ -1,0 +1,6 @@
+{
+  "name": "KarsaFlow",
+  "description": "Workspace produktivitas terpadu untuk planning lomba, keuangan pribadi & perusahaan, spreadsheet interaktif KarsaSheet, perancangan ide, dan jadwal terhubung kalender.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

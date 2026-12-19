@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KarsaFlow — Keuangan (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f92ec716a6fef909===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-planning': '#B83214',
+        'accent-finance': '#047857',
+        'accent-sheet': '#4F46E5',
+        'accent-ideas': '#7E22CE',
+        'accent-schedule': '#0369A1',
+        'success': '#047857',
+        'warning': '#B45309',
+        'info': '#0369A1',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE9E8',
+        'light-on-secondary-container': '#183535',
+        'light-tertiary': '#743C1D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#532205',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#324E4E',
+        'dark-on-secondary-container': '#D8F7F6',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532205',
+        'dark-tertiary-container': '#915332',
+        'dark-on-tertiary-container': '#FFD8C6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'bottom-nav-clearance': '96px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '360ms',
+        'surface-exit': '200ms',
+        'ambient-drift': '16000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'ambient-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'ambient-drift': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    :root { --kf-blob-1: rgba(4, 120, 87, 0.18); --kf-blob-2: rgba(5, 150, 105, 0.14); --kf-bg-page: #F2FBF7; }
+    body { background-color: var(--kf-bg-page); }
+    .bg-motion-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .bg-grid-pattern { position: absolute; inset: -48px; background-image: radial-gradient(circle at 1px 1px, rgba(4, 120, 87, 0.06) 1px, transparent 0); background-size: 28px 28px; animation: gridDrift 22s linear infinite; }
+    @keyframes gridDrift { 0% { transform: translate(0, 0); } 100% { transform: translate(28px, 28px); } }
+    .bg-blob { position: absolute; border-radius: 50%; filter: blur(64px); will-change: transform; }
+    .bg-blob-1 { width: 280px; height: 280px; top: -60px; left: -60px; background: var(--kf-blob-1); animation: floatBlobA 16s ease-in-out infinite alternate; }
+    .bg-blob-2 { width: 260px; height: 260px; bottom: 40px; right: -70px; background: var(--kf-blob-2); animation: floatBlobB 20s ease-in-out infinite alternate; }
+    @keyframes floatBlobA { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 64px) scale(1.08); } }
+    @keyframes floatBlobB { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-52px, -36px) scale(1.1); } }
+    .banner-finance { background: linear-gradient(135deg, #046C4E, #047857, #046C4E); background-size: 200% 200%; animation: kfGradientFlow 8s ease-in-out infinite; position: relative; overflow: hidden; }
+    .banner-finance::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%); animation: kfBannerSheen 5s ease-in-out infinite; pointer-events: none; }
+    @keyframes kfGradientFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes kfBannerSheen { 0%, 25% { transform: translateX(-60%); } 65%, 100% { transform: translateX(340%); } }
+    .kf-google-runner { position: absolute; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; background: rgba(4, 120, 87, 0.1); pointer-events: none; }
+    .kf-google-runner-bar { position: absolute; top: 0; bottom: 0; width: 48%; background: linear-gradient(90deg, transparent 0%, #4285F4 22%, #34A853 48%, #FBBC05 72%, #EA4335 88%, transparent 100%); animation: kfGoogleRun 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; will-change: transform; }
+    @keyframes kfGoogleRun { 0% { transform: translateX(-110%); } 100% { transform: translateX(220%); } }
+    .kf-live-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background-color: #047857; flex-shrink: 0; }
+    .kf-live-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 9999px; border: 1.5px solid #047857; animation: kfPulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes kfPulseRing { 0% { transform: scale(0.8); opacity: 0.85; } 75%, 100% { transform: scale(1.9); opacity: 0; } }
+    .kf-icon-float { animation: kfIconFloat 3.6s ease-in-out infinite; }
+    @keyframes kfIconFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .kf-enter { animation: kfFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes kfFadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .kf-walker-stage { position: absolute; bottom: 100%; left: 0; right: 0; height: 46px; pointer-events: none; overflow: hidden; }
+    .kf-walker-track { position: absolute; bottom: -2px; left: 0; width: 44px; height: 46px; animation: kfWalkAcross 14s linear infinite; will-change: transform; }
+    .kf-walker-flip { width: 100%; height: 100%; animation: kfWalkFlip 14s steps(1, end) infinite; transform-origin: center; }
+    .kf-walker-bob { width: 100%; height: 100%; animation: kfWalkBob 0.36s ease-in-out infinite alternate; transform-origin: bottom center; }
+    .kf-leg-l { transform-origin: 19px 35px; animation: kfStepA 0.36s ease-in-out infinite alternate; }
+    .kf-leg-r { transform-origin: 25px 35px; animation: kfStepB 0.36s ease-in-out infinite alternate; }
+    .kf-arm-l { transform-origin: 15px 23px; animation: kfStepB 0.36s ease-in-out infinite alternate; }
+    .kf-arm-r { transform-origin: 29px 23px; animation: kfStepA 0.36s ease-in-out infinite alternate; }
+    @keyframes kfWalkAcross { 0% { transform: translateX(8px); } 48%, 50% { transform: translateX(calc(100vw - 56px)); } 98%, 100% { transform: translateX(8px); } }
+    @keyframes kfWalkFlip { 0%, 49.9% { transform: scaleX(1); } 50%, 99.9% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+    @keyframes kfWalkBob { 0% { transform: translateY(0) rotate(-1.5deg); } 100% { transform: translateY(-3.5px) rotate(1.5deg); } }
+    @keyframes kfStepA { 0% { transform: rotate(-22deg); } 100% { transform: rotate(22deg); } }
+    @keyframes kfStepB { 0% { transform: rotate(22deg); } 100% { transform: rotate(-22deg); } }
+    @media (prefers-reduced-motion: reduce) { .bg-grid-pattern, .bg-blob, .banner-finance, .banner-finance::after, .kf-google-runner-bar, .kf-live-dot::after, .kf-icon-float, .kf-enter, .kf-walker-track, .kf-walker-flip, .kf-walker-bob, .kf-leg-l, .kf-leg-r, .kf-arm-l, .kf-arm-r { animation: none !important; } }
+  </style>
+</head>
+<body class="font-body text-light-on-surface antialiased overflow-x-hidden">
+  <div class="bg-motion-layer" aria-hidden="true">
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <canvas id="interactive-bg"></canvas>
+  </div>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 flex items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-light-surface-container-lowest/85 backdrop-blur-lg border-b border-light-outline-variant">
+      <div class="kf-google-runner" aria-hidden="true"><div class="kf-google-runner-bar"></div></div>
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-sm bg-accent-finance text-light-on-primary grid place-items-center font-headline text-title-md shrink-0">K</div>
+        <div class="flex flex-col min-w-0">
+          <strong class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Keuangan</strong>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="kf-live-dot" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-accent-finance" data-design-text-token="label-sm">Arus Kas</span>
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" aria-label="Pusat Pengingat" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm grid place-items-center tabular-nums">3</span>
+        </button>
+        <button type="button" aria-label="Pengaturan" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-page-margin pt-gutter-lg pb-bottom-nav-clearance flex flex-col gap-gutter-lg">
+      <div class="banner-finance kf-enter rounded-lg p-gutter-xl text-light-on-primary shadow-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] kf-icon-float" aria-hidden="true">account_balance_wallet</span>
+            <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Keuangan Pribadi &amp; Perusahaan</h1>
+          </div>
+          <p class="font-body text-body-md" data-design-text-token="body-md">Pantau arus kas terpisah antara dompet pribadi dan kas usaha.</p>
+        </div>
+        <button type="button" id="btn-open-finance-modal" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg shadow-sm active:scale-95 transition-transform duration-state-change ease-state-change self-start">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Catat Transaksi</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" class="fin-filter-chip min-h-[40px] px-gutter-lg py-gutter-sm rounded-full bg-accent-finance text-light-on-primary font-label text-label-lg whitespace-nowrap" data-finance-scope="Semua">Semua Entitas</button>
+        <button type="button" class="fin-filter-chip min-h-[40px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg whitespace-nowrap" data-finance-scope="Pribadi">Pribadi</button>
+        <button type="button" class="fin-filter-chip min-h-[40px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg whitespace-nowrap" data-finance-scope="Perusahaan">Perusahaan</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-md">
+        <article class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant p-gutter-lg shadow-sm flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Total Pemasukan</span>
+          <strong id="fin-total-in" class="font-headline text-title-lg text-success tabular-nums">Rp 0</strong>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant p-gutter-lg shadow-sm flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Total Pengeluaran</span>
+          <strong id="fin-total-out" class="font-headline text-title-lg text-light-error tabular-nums">Rp 0</strong>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant p-gutter-lg shadow-sm flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Saldo Bersih</span>
+          <strong id="fin-total-net" class="font-headline text-title-lg text-accent-sheet tabular-nums">Rp 0</strong>
+        </article>
+      </div>
+
+      <article class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface">Rasio Arus Kas</span>
+          <strong id="fin-health-label" class="font-label text-label-lg text-success">Surplus</strong>
+        </div>
+        <div class="flex h-3 rounded-full overflow-hidden bg-light-surface-container-high">
+          <div id="fin-ratio-in" class="bg-success transition-all duration-surface-enter" style="width: 72%"></div>
+          <div id="fin-ratio-out" class="bg-light-error transition-all duration-surface-enter" style="width: 28%"></div>
+        </div>
+      </article>
+
+      <article class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Riwayat Transaksi</h2>
+        </header>
+        <div id="finance-list" class="flex flex-col gap-gutter-sm"></div>
+      </article>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest/90 backdrop-blur-lg border-t border-light-outline-variant px-gutter-xs py-gutter-sm flex items-center justify-around" aria-label="Navigasi Mobile">
+      <div class="kf-walker-stage" aria-hidden="true">
+        <div class="kf-walker-track">
+          <div class="kf-walker-flip">
+            <svg class="kf-walker-bob" viewBox="0 0 44 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="22" cy="44" rx="9" ry="1.8" fill="#181C1C" fill-opacity="0.16"></ellipse>
+              <!-- Back hair layer -->
+              <path d="M13 13 C11 21, 10 28, 12 31 L32 31 C34 28, 33 21, 31 13 Z" fill="#2B2120"></path>
+              <!-- Back arm (cream sleeve) -->
+              <g class="kf-arm-l">
+                <path d="M16 23 L12 30" stroke="#EFEAE4" stroke-width="3.6" stroke-linecap="round"></path>
+                <circle cx="11.5" cy="30.5" r="1.8" fill="#FDE0C8"></circle>
+              </g>
+              <!-- Left leg & dark shoe -->
+              <g class="kf-leg-l">
+                <path d="M19 35 L17.5 41.5" stroke="#FDE0C8" stroke-width="3" stroke-linecap="round"></path>
+                <ellipse cx="18" cy="42.2" rx="3" ry="1.7" fill="#1E293B"></ellipse>
+              </g>
+              <!-- Right leg & dark shoe -->
+              <g class="kf-leg-r">
+                <path d="M25 35 L26.5 41.5" stroke="#FDE0C8" stroke-width="3" stroke-linecap="round"></path>
+                <ellipse cx="27.5" cy="42.2" rx="3" ry="1.7" fill="#1E293B"></ellipse>
+              </g>
+              <!-- Grey pleated skirt -->
+              <path d="M15.5 30 H28.5 L31 36.5 H13 Z" fill="#52525B"></path>
+              <path d="M18 30 L17 36.5 M22 30 V36.5 M26 30 L27 36.5" stroke="#3F3F46" stroke-width="0.9"></path>
+              <!-- Cream turtleneck + dark navy V-neck vest -->
+              <rect x="19.5" y="19.5" width="5" height="3.5" rx="1" fill="#EFEAE4"></rect>
+              <rect x="15.5" y="22" width="13" height="8.5" rx="2.5" fill="#1E2436"></rect>
+              <path d="M17.8 22 L22 26.8 L26.2 22" stroke="#EFEAE4" stroke-width="1.3" fill="none" stroke-linejoin="round"></path>
+              <!-- Head -->
+              <ellipse cx="22" cy="14" rx="7.5" ry="7.2" fill="#FDE0C8"></ellipse>
+              <!-- Purple/violet anime eyes -->
+              <ellipse cx="19.3" cy="14.6" rx="1.6" ry="2.1" fill="#5B21B6"></ellipse>
+              <ellipse cx="24.9" cy="14.6" rx="1.6" ry="2.1" fill="#5B21B6"></ellipse>
+              <circle cx="19.8" cy="13.8" r="0.65" fill="#FFFFFF"></circle>
+              <circle cx="25.4" cy="13.8" r="0.65" fill="#FFFFFF"></circle>
+              <path d="M20.8 18.2 Q22 19.2 23.2 18.2" stroke="#B45353" stroke-width="1.1" stroke-linecap="round" fill="none"></path>
+              <!-- Hair top & bangs -->
+              <path d="M14 14.5 C13.5 7, 30.5 7, 30 14.5 C28.5 11.2, 26.5 10.5, 25 13 C23.5 10.5, 20.5 10.5, 19 13 C17.5 10.5, 15.5 11.2, 14 14.5 Z" fill="#2B2120"></path>
+              <!-- Front arm (cream sleeve) -->
+              <g class="kf-arm-r">
+                <path d="M28 23 L32 30" stroke="#F5F2EC" stroke-width="3.6" stroke-linecap="round"></path>
+                <circle cx="32.5" cy="30.5" r="1.8" fill="#FDE0C8"></circle>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Beranda</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+        <span class="font-label text-label-sm">Planning</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm">Kas</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_chart</span>
+        <span class="font-label text-label-sm">Sheet</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+        <span class="font-label text-label-sm">Ide</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[48px] px-gutter-sm py-1 rounded-DEFAULT text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm">Jadwal</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="modal-finance" class="w-[calc(100%-32px)] max-w-md rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-xl shadow-lg border border-light-outline-variant backdrop:bg-light-on-surface/50 backdrop:backdrop-blur-sm">
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h3 class="font-title text-title-lg">Catat Transaksi</h3>
+      <button type="button" class="close-dialog w-10 h-10 rounded-DEFAULT grid place-items-center text-light-on-surface-variant" aria-label="Tutup">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="form-finance" class="flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs font-label text-label-lg">
+          <span>Entitas</span>
+          <select id="fin-scope" class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md">
+            <option value="Pribadi">Pribadi</option>
+            <option value="Perusahaan">Perusahaan</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-lg">
+          <span>Jenis</span>
+          <select id="fin-type" class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md">
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs font-label text-label-lg">
+        <span>Nominal (Rp)</span>
+        <input type="number" id="fin-amount" required min="1" placeholder="1500000" class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md">
+      </label>
+      <label class="flex flex-col gap-gutter-xs font-label text-label-lg">
+        <span>Keterangan</span>
+        <input type="text" id="fin-desc" required placeholder="Pembayaran klien" class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md">
+      </label>
+      <button type="submit" class="min-h-[44px] w-full rounded-DEFAULT bg-accent-finance text-light-on-primary font-label text-label-lg mt-gutter-sm">Simpan Transaksi</button>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      let scope = 'Semua';
+      const finance = [
+        { id: 1, scope: 'Perusahaan', type: 'Pemasukan', amount: 14500000, category: 'Kontrak Klien', desc: 'Termin 1 Proyek Web', date: '2026-12-18' },
+        { id: 2, scope: 'Perusahaan', type: 'Pengeluaran', amount: 2450000, category: 'Infrastruktur', desc: 'Cloud Server & Domain', date: '2026-12-17' },
+        { id: 3, scope: 'Pribadi', type: 'Pemasukan', amount: 3200000, category: 'Honor Desain', desc: 'Konsultasi Produk', date: '2026-12-15' },
+        { id: 4, scope: 'Pribadi', type: 'Pengeluaran', amount: 2800000, category: 'Operasional', desc: 'Kebutuhan Harian & Riset', date: '2026-12-14' }
+      ];
+      function formatRupiah(num) { return 'Rp ' + Number(num).toLocaleString('id-ID'); }
+      function render() {
+        const filtered = scope === 'Semua' ? finance : finance.filter(f => f.scope === scope);
+        const totalIn = filtered.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + f.amount, 0);
+        const totalOut = filtered.filter(f => f.type === 'Pengeluaran').reduce((s, f) => s + f.amount, 0);
+        const net = totalIn - totalOut;
+        const sum = totalIn + totalOut || 1;
+        document.getElementById('fin-total-in').textContent = formatRupiah(totalIn);
+        document.getElementById('fin-total-out').textContent = formatRupiah(totalOut);
+        document.getElementById('fin-total-net').textContent = formatRupiah(net);
+        document.getElementById('fin-health-label').textContent = net >= 0 ? 'Surplus' : 'Defisit';
+        document.getElementById('fin-ratio-in').style.width = Math.round((totalIn / sum) * 100) + '%';
+        document.getElementById('fin-ratio-out').style.width = Math.round((totalOut / sum) * 100) + '%';
+        document.getElementById('finance-list').innerHTML = filtered.map(f => `
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col min-w-0">
+              <strong class="font-body text-body-md text-light-on-surface truncate">${f.desc}</strong>
+              <span class="font-label text-label-sm text-light-on-surface-variant">${f.scope} • ${f.category} • ${f.date}</span>
+            </div>
+            <strong class="font-mono text-mono-md tabular-nums shrink-0 ${f.type === 'Pemasukan' ? 'text-success' : 'text-light-error'}">
+              ${f.type === 'Pemasukan' ? '+' : '-'}${formatRupiah(f.amount)}
+            </strong>
+          </div>
+        `).join('');
+      }
+      document.querySelectorAll('.fin-filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          scope = btn.dataset.financeScope;
+          document.querySelectorAll('.fin-filter-chip').forEach(c => {
+            const active = c === btn;
+            c.className = 'fin-filter-chip min-h-[40px] px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg whitespace-nowrap ' +
+              (active ? 'bg-accent-finance text-light-on-primary' : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant');
+          });
+          render();
+        });
+      });
+      const dlg = document.getElementById('modal-finance');
+      document.getElementById('btn-open-finance-modal').addEventListener('click', () => dlg.showModal());
+      document.querySelector('.close-dialog').addEventListener('click', () => dlg.close());
+      document.getElementById('form-finance').addEventListener('submit', e => {
+        e.preventDefault();
+        finance.unshift({ id: Date.now(), scope: document.getElementById('fin-scope').value, type: document.getElementById('fin-type').value, amount: Number(document.getElementById('fin-amount').value), category: 'Umum', desc: document.getElementById('fin-desc').value.trim(), date: '2026-12-19' });
+        e.target.reset();
+        dlg.close();
+        render();
+      });
+      render();
+      const canvas = document.getElementById('interactive-bg');
+      if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+        const pts = Array.from({ length: 18 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, r: 1.5 + Math.random() * 1.5 }));
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(4, 120, 87, 0.22)';
+          pts.forEach(p => { p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+          requestAnimationFrame(loop);
+        })();
+      }
+    })();
+  </script>
+
+
+</body></html>
