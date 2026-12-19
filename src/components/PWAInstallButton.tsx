@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Share, X } from 'lucide-react';
+import { Download, MoreVertical, Share, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -11,7 +11,8 @@ export function PWAInstallButton({
   variant = 'sidebar',
   onInstalled,
 }: PWAInstallButtonProps) {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isAndroid, isInIframe, swActive, install } =
+    usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
   if (isInstalled) {
@@ -74,7 +75,7 @@ export function PWAInstallButton({
           <div className="kf-enter w-full max-w-sm rounded-[24px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface p-6 shadow-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
             <header className="flex items-center justify-between gap-2">
               <h3 className="font-title font-bold text-[18px] leading-6">
-                {isIOS ? 'Pasang di iPhone / iPad' : 'Pasang KarsaFlow'}
+                {isIOS ? 'Pasang di iPhone / iPad' : isAndroid ? 'Pasang di Android' : 'Pasang KarsaFlow'}
               </h3>
               <button
                 type="button"
@@ -86,31 +87,57 @@ export function PWAInstallButton({
               </button>
             </header>
 
+            {isInIframe && (
+              <p className="rounded-[12px] bg-warning/15 border border-warning/30 px-3 py-2 font-body text-[13px] leading-5 text-light-on-surface dark:text-dark-on-surface">
+                Anda sedang membuka halaman di dalam pratinjau/iframe. Buka tautan aplikasi langsung di tab{' '}
+                <strong>Google Chrome</strong> (HTTPS) agar tombol instal otomatis Android muncul.
+              </p>
+            )}
+
             {isIOS ? (
               <ol className="flex flex-col gap-2.5 font-body text-[14px] leading-5 text-light-on-surface-variant dark:text-dark-on-surface-variant list-decimal list-inside">
                 <li>
-                  Ketuk tombol <strong className="inline-flex items-center gap-1 text-light-on-surface dark:text-dark-on-surface"><Share className="w-3.5 h-3.5 inline" /> Bagikan</strong> di bilah Safari.
+                  Ketuk tombol{' '}
+                  <strong className="inline-flex items-center gap-1 text-light-on-surface dark:text-dark-on-surface">
+                    <Share className="w-3.5 h-3.5 inline" /> Bagikan
+                  </strong>{' '}
+                  di bilah Safari.
                 </li>
                 <li>
-                  Gulir ke bawah lalu pilih <strong className="text-light-on-surface dark:text-dark-on-surface">Tambah ke Layar Utama</strong>.
+                  Gulir ke bawah lalu pilih{' '}
+                  <strong className="text-light-on-surface dark:text-dark-on-surface">
+                    Tambah ke Layar Utama
+                  </strong>
+                  .
                 </li>
                 <li>
-                  Ketuk <strong className="text-light-on-surface dark:text-dark-on-surface">Tambah</strong> untuk memasang KarsaFlow sebagai aplikasi.
+                  Ketuk <strong className="text-light-on-surface dark:text-dark-on-surface">Tambah</strong>{' '}
+                  untuk memasang KarsaFlow sebagai aplikasi.
                 </li>
               </ol>
             ) : (
               <ol className="flex flex-col gap-2.5 font-body text-[14px] leading-5 text-light-on-surface-variant dark:text-dark-on-surface-variant list-decimal list-inside">
                 <li>
-                  Buka aplikasi ini langsung di tab <strong className="text-light-on-surface dark:text-dark-on-surface">Chrome</strong> atau <strong className="text-light-on-surface dark:text-dark-on-surface">Edge</strong> (bukan pratinjau embedded).
+                  Pastikan aplikasi dibuka langsung di <strong className="text-light-on-surface dark:text-dark-on-surface">Google Chrome</strong> atau{' '}
+                  <strong className="text-light-on-surface dark:text-dark-on-surface">Edge</strong> (bukan browser dalam WhatsApp/Instagram).
                 </li>
                 <li>
-                  Ketuk ikon <strong className="text-light-on-surface dark:text-dark-on-surface">Pasang / Install</strong> di bilah alamat atau menu titik tiga browser.
+                  Ketuk menu titik tiga{' '}
+                  <strong className="inline-flex items-center text-light-on-surface dark:text-dark-on-surface">
+                    <MoreVertical className="w-3.5 h-3.5 inline" />
+                  </strong>{' '}
+                  di pojok kanan atas browser.
                 </li>
                 <li>
-                  Pilih <strong className="text-light-on-surface dark:text-dark-on-surface">Tambahkan ke layar utama / Install app</strong>.
+                  Pilih <strong className="text-light-on-surface dark:text-dark-on-surface">Tambahkan ke layar utama</strong> atau{' '}
+                  <strong className="text-light-on-surface dark:text-dark-on-surface">Instal aplikasi</strong>.
                 </li>
               </ol>
             )}
+
+            <p className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Service Worker: {swActive ? 'Aktif' : 'Belum aktif (muat ulang halaman)'}
+            </p>
 
             <button
               type="button"

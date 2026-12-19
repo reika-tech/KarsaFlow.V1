@@ -1,6 +1,6 @@
-const CACHE_STATIC = 'karsaflow-static-v1';
-const CACHE_RUNTIME = 'karsaflow-runtime-v1';
-const CACHE_FONTS = 'karsaflow-fonts-v1';
+const CACHE_STATIC = 'karsaflow-static-v2';
+const CACHE_RUNTIME = 'karsaflow-runtime-v2';
+const CACHE_FONTS = 'karsaflow-fonts-v2';
 
 const PRECACHE_URLS = [
   '/',
@@ -20,7 +20,14 @@ self.addEventListener('install', (event) => {
       .then((cache) =>
         Promise.allSettled(
           PRECACHE_URLS.map((url) =>
-            cache.add(new Request(url, { cache: 'reload' }))
+            fetch(url, { cache: 'reload', credentials: 'same-origin' })
+              .then((res) => {
+                if (res.ok && !res.redirected) {
+                  return cache.put(url, res);
+                }
+                return undefined;
+              })
+              .catch(() => undefined)
           )
         )
       )
@@ -56,8 +63,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-
-  // Ignore non-http(s) schemes (e.g., chrome-extension://)
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   // Cache Google Fonts stylesheets and font files (CacheFirst)
@@ -86,39 +91,45 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests below
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with offline fallback to cached /index.html
+  // Navigation requests: network-first, avoid caching redirected responses
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && !response.redirected) {
             const copy = response.clone();
-            caches.open(CACHE_RUNTIME).then((cache) => cache.put(request, copy));
+            caches.open(CACHE_RUNTIME).then((cache) => {
+              cache.put('/index.html', copy);
+            });
           }
           return response;
         })
         .catch(async () => {
-          const cachedPage = await caches.match(request);
-          if (cachedPage) return cachedPage;
-          const fallback = await caches.match('/index.html');
-          return fallback || caches.match('/');
+          const cachedIndex = await caches.match('/index.html');
+          if (cachedIndex) return cachedIndex;
+          const cachedRoot = await caches.match('/');
+          if (cachedRoot) return cachedRoot;
+          return new Response('Offline — buka kembali saat tersambung ke internet.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          });
         })
     );
     return;
   }
 
-  // Never cache sw.js or manifest.json stale forever
+  // Keep sw.js and manifest.json always fresh (network-first)
   if (url.pathname === '/sw.js' || url.pathname === '/manifest.json') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && !response.redirected) {
             const copy = response.clone();
             caches.open(CACHE_STATIC).then((cache) => cache.put(request, copy));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => (await caches.match(request)) || Response.error())
     );
     return;
   }
@@ -129,7 +140,7 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(request);
       const networkPromise = fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && !response.redirected) {
             cache.put(request, response.clone());
           }
           return response;

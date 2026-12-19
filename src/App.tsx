@@ -60,8 +60,18 @@ function loadState(): KarsaFlowState {
   }
 }
 
+function getInitialPage(): PageId {
+  try {
+    const param = new URLSearchParams(window.location.search).get('page');
+    if (param && param in PAGE_META) return param as PageId;
+  } catch {
+    // Ignore invalid URL environments
+  }
+  return 'home';
+}
+
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>('home');
+  const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [state, setState] = useState<KarsaFlowState>(loadState);
   const [modal, setModal] = useState<ModalKind>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);

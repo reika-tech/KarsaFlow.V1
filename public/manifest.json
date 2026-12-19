@@ -5,12 +5,14 @@
   "description": "Workspace produktivitas terpadu untuk planning lomba, keuangan pribadi & perusahaan, spreadsheet interaktif KarsaSheet, perancangan ide, dan jadwal terhubung kalender.",
   "lang": "id",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "theme_color": "#005454",
   "background_color": "#F7FAF9",
+  "prefer_related_applications": false,
   "categories": ["productivity", "finance", "utilities"],
   "icons": [
     {
@@ -30,6 +32,26 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Planning & Lomba",
+      "short_name": "Planning",
+      "url": "/?page=planning",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Keuangan",
+      "short_name": "Kas",
+      "url": "/?page=finance",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Jadwal & Calendar",
+      "short_name": "Jadwal",
+      "url": "/?page=schedule",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
     }
   ]
 }
